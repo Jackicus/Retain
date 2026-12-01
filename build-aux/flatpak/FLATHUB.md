@@ -11,7 +11,6 @@ that touches GitHub is yours to take.
 | `io.github.jackicus.Retain.Devel.json` | The development build of this checkout ("Retain (Development)"); GNOME Builder and CI use it |
 | `libspiel.json` | libspiel and libspeechprovider (Read Aloud through Spiel's voices); not in the runtime |
 | `python3-speechd.json` | Speech Dispatcher's Python client (Read Aloud's fallback); the daemon is the host's |
-| `lint-exceptions.json` | Waives `appid-url-not-reachable` until step 1 below; then delete it |
 
 Runtime: `org.gnome.Platform//51` (GTK 4.24, libadwaita 1.10, WebKitGTK 6.0, GtkSourceView 5,
 Python 3.14 with `compression.zstd`, blueprint-compiler 0.22.2 in the SDK).
@@ -42,10 +41,9 @@ flatpak run org.flatpak.Builder --user --install --force-clean \
 # Flathub's own build does: appstream-external-screenshot-url and
 # appstream-screenshots-not-mirrored-in-ostree are expected locally)
 lint() { flatpak run --command=flatpak-builder-lint org.flatpak.Builder "$@"; }
-lint --exceptions --user-exceptions build-aux/flatpak/lint-exceptions.json \
-  manifest build-aux/flatpak/io.github.jackicus.Retain.json
+lint manifest build-aux/flatpak/io.github.jackicus.Retain.json
 lint appstream build/flatpak/build-devel/files/share/metainfo/io.github.jackicus.Retain.Devel.metainfo.xml
-lint --exceptions --user-exceptions build-aux/flatpak/lint-exceptions.json repo build/flatpak/repo
+lint repo build/flatpak/repo
 ```
 
 When `flatpak run` complains of `/run/user/…/doc/by-app/…`, the document portal is not
@@ -54,15 +52,9 @@ add `--filesystem="$PWD/build/flatpak" --env=RETAIN_DATA_DIR="$PWD/build/flatpak
 
 ## Submitting
 
-1. **Make the app ID's URL real.** Flathub requires `https://github.com/jackicus/retain` to
-   exist for `io.github.jackicus.Retain` (the linter's `appid-url-not-reachable`). Rename the
-   repository from GNOME-Retain to **Retain** (GitHub, Settings, General, Repository name;
-   GitHub redirects the old URLs and clones). Then, in one commit: the URLs in
-   `data/io.github.jackicus.Retain.metainfo.xml.in` (homepage, bugtracker, help, vcs-browser,
-   contribute, and the screenshots'), README.md, `build-aux/aur/PKGBUILD`, the `url` of the
-   git source in `io.github.jackicus.Retain.json`, and `git remote set-url origin
-   https://github.com/Jackicus/Retain.git`; delete `lint-exceptions.json` and the
-   `--exceptions --user-exceptions …` arguments in `.github/workflows/ci.yml`.
+1. **Make the app ID's URL real.** Done 2026-12-01: the repository is
+   https://github.com/Jackicus/Retain, which Flathub's `appid-url-not-reachable` check wants
+   for `io.github.jackicus.Retain` (GitHub redirects the old GNOME-Retain URLs).
 2. **Tag a release.** The metainfo has a `<release>` with notes for the version; `version`
    in meson.build matches it; the screenshot URLs name the tag. Commit, tag (`v0.2.0`), push
    the tag. In `io.github.jackicus.Retain.json` set `tag` to the tag and add
@@ -81,8 +73,7 @@ add `--filesystem="$PWD/build/flatpak" --env=RETAIN_DATA_DIR="$PWD/build/flatpak
    git push -u origin add-retain
    ```
 
-   Only the release manifest and the two module files go; not the .Devel manifest, not
-   `lint-exceptions.json`.
+   Only the release manifest and the two module files go; not the .Devel manifest.
 4. **Open the pull request** against `flathub/flathub`'s **new-pr** branch (not master),
    titled "Add io.github.jackicus.Retain", and fill in its checklist. Comment `bot, build`
    to have Flathub's builder try it; fix what it or a reviewer asks for on the same branch.

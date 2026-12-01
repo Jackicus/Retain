@@ -7,7 +7,7 @@ pkgver=0.2.0
 pkgrel=1
 pkgdesc='Flashcards with spaced repetition for GNOME; opens Anki decks'
 arch=('any')
-url='https://github.com/Jackicus/GNOME-Retain'
+url='https://github.com/Jackicus/Retain'
 license=('GPL-2.0-or-later')
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'webkitgtk-6.0' 'gst-plugins-base'
          'gst-plugins-good' 'glib2' 'hicolor-icon-theme')
@@ -19,7 +19,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 build() {
-  arch-meson "GNOME-Retain-$pkgver" build
+  arch-meson "Retain-$pkgver" build
   meson compile -C build
 }
 

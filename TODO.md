@@ -3,9 +3,9 @@
 What Retain does is in docs/user-guide.md; this is what it does not do yet, roughly in the
 order it should be done.
 
-- **Flathub.** The manifests build and run on GNOME 51 and pass the linter, except that the
-  app ID needs the repository renamed to `Retain`. The steps are in
-  build-aux/flatpak/FLATHUB.md.
+- **Flathub.** The manifests build and run on GNOME 51 and pass the linter; the repository is
+  renamed to `Retain`. The remaining steps (tag, pin the commit, open the pull request) are
+  in build-aux/flatpak/FLATHUB.md.
 - **Sync, what is left.**
   - Merges are per card and per note, not per field.
   - Graves are never pruned.
