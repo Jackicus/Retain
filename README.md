@@ -57,8 +57,8 @@ Meson 1.2 and `blueprint-compiler` 0.22 (Meson downloads its own when the instal
 missing or older). Fedora 44, Ubuntu 26.04, Arch Linux and openSUSE Tumbleweed ship them.
 
 ```sh
-git clone https://github.com/Jackicus/GNOME-Retain.git
-cd GNOME-Retain
+git clone https://github.com/Jackicus/Retain.git
+cd Retain
 meson setup build --prefix=/usr
 meson install -C build
 ```
@@ -125,7 +125,7 @@ and dialogs in `src/` sit on top. `CLAUDE.md` has the full map.
 
 `scripts/check.sh` runs the lint, the build and the tests; `CLAUDE.md` describes the code and
 its rules, `docs/decisions.md` the choices and why. Translations go in `po/`. Bugs and ideas
-go in the [issue tracker](https://github.com/Jackicus/GNOME-Retain/issues).
+go in the [issue tracker](https://github.com/Jackicus/Retain/issues).
 
 ## Licence
 

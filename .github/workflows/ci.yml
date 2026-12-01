@@ -94,13 +94,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Lint the manifests
-        # lint-exceptions.json waives appid-url-not-reachable only, until the repository is
-        # renamed to match the app ID (build-aux/flatpak/FLATHUB.md).
         run: |
           for manifest in build-aux/flatpak/io.github.jackicus.Retain.Devel.json \
                           build-aux/flatpak/io.github.jackicus.Retain.json; do
-            flatpak-builder-lint --exceptions \
-              --user-exceptions build-aux/flatpak/lint-exceptions.json manifest "$manifest"
+            flatpak-builder-lint manifest "$manifest"
           done
 
       - name: Build the development Flatpak

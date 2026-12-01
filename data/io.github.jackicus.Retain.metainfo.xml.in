@@ -32,11 +32,11 @@
   </developer>
 
   <launchable type="desktop-id">@APP_ID@.desktop</launchable>
-  <url type="homepage">https://github.com/Jackicus/GNOME-Retain</url>
-  <url type="bugtracker">https://github.com/Jackicus/GNOME-Retain/issues</url>
-  <url type="help">https://github.com/Jackicus/GNOME-Retain/blob/main/docs/user-guide.md</url>
-  <url type="vcs-browser">https://github.com/Jackicus/GNOME-Retain</url>
-  <url type="contribute">https://github.com/Jackicus/GNOME-Retain#contributing</url>
+  <url type="homepage">https://github.com/Jackicus/Retain</url>
+  <url type="bugtracker">https://github.com/Jackicus/Retain/issues</url>
+  <url type="help">https://github.com/Jackicus/Retain/blob/main/docs/user-guide.md</url>
+  <url type="vcs-browser">https://github.com/Jackicus/Retain</url>
+  <url type="contribute">https://github.com/Jackicus/Retain#contributing</url>
 
   <translation type="gettext">retain</translation>
 
@@ -65,19 +65,19 @@
   <screenshots>
     <screenshot type="default" environment="gnome">
       <caption>A deck's overview: what is due today, and Study Now</caption>
-      <image type="source" width="1000" height="700">https://raw.githubusercontent.com/Jackicus/GNOME-Retain/v0.2.0/data/screenshots/deck-light.png</image>
+      <image type="source" width="1000" height="700">https://raw.githubusercontent.com/Jackicus/Retain/v0.2.0/data/screenshots/deck-light.png</image>
     </screenshot>
     <screenshot environment="gnome">
       <caption>Reviewing a card, the answer shown and the four grades below</caption>
-      <image type="source" width="1000" height="700">https://raw.githubusercontent.com/Jackicus/GNOME-Retain/v0.2.0/data/screenshots/review-light.png</image>
+      <image type="source" width="1000" height="700">https://raw.githubusercontent.com/Jackicus/Retain/v0.2.0/data/screenshots/review-light.png</image>
     </screenshot>
     <screenshot environment="gnome">
       <caption>Every card of a deck in the browser, found with Anki's search syntax</caption>
-      <image type="source" width="1000" height="700">https://raw.githubusercontent.com/Jackicus/GNOME-Retain/v0.2.0/data/screenshots/browse-light.png</image>
+      <image type="source" width="1000" height="700">https://raw.githubusercontent.com/Jackicus/Retain/v0.2.0/data/screenshots/browse-light.png</image>
     </screenshot>
     <screenshot environment="gnome">
       <caption>Statistics in the dark style: the year's reviews and what is due ahead</caption>
-      <image type="source" width="1000" height="700">https://raw.githubusercontent.com/Jackicus/GNOME-Retain/v0.2.0/data/screenshots/stats-dark.png</image>
+      <image type="source" width="1000" height="700">https://raw.githubusercontent.com/Jackicus/Retain/v0.2.0/data/screenshots/stats-dark.png</image>
     </screenshot>
   </screenshots>
 
